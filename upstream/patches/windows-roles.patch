@@ -79,7 +79,7 @@ index 12951ca..104e36f 100644
 +        child: Padding(
 +          padding: const EdgeInsets.all(12),
 +          child: Image.asset(
-+            'assets/wolkup/logo.png',
++            'assets/wolkup_logo.png',
 +            height: 90,
 +            fit: BoxFit.contain,
 +          ),
