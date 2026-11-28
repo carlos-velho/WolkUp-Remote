@@ -94,8 +94,7 @@ jobs:
       - name: Install WolkUp official branding
         shell: pwsh
         run: |
-          New-Item -ItemType Directory -Force -Path flutter/assets/wolkup | Out-Null
-          Copy-Item wolkup-source/branding/logo.png flutter/assets/wolkup/logo.png
+          Copy-Item wolkup-source/branding/logo.png flutter/assets/wolkup_logo.png
           Copy-Item wolkup-source/branding/app_icon.ico flutter/windows/runner/resources/app_icon.ico
 
       - name: Restore bridge files
@@ -251,7 +250,7 @@ jobs:
         shell: pwsh
         run: |
           $source = "wolkup-source/branding/logo.png"
-          $bundled = "rustdesk/data/flutter_assets/assets/wolkup/logo.png"
+          $bundled = "rustdesk/data/flutter_assets/assets/wolkup_logo.png"
           if (!(Test-Path -LiteralPath $bundled)) {
             throw "WolkUp logo missing from compiled Flutter assets: $bundled"
           }
