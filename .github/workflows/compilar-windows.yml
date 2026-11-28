@@ -247,6 +247,21 @@ jobs:
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec ${{ matrix.job.build-args }}
           mv ./flutter/build/windows/${{ matrix.job.flutter-arch }}/runner/Release ./rustdesk
 
+      - name: Verify WolkUp logo is bundled in Windows application
+        shell: pwsh
+        run: |
+          $source = "wolkup-source/branding/logo.png"
+          $bundled = "rustdesk/data/flutter_assets/assets/wolkup/logo.png"
+          if (!(Test-Path -LiteralPath $bundled)) {
+            throw "WolkUp logo missing from compiled Flutter assets: $bundled"
+          }
+          $expected = (Get-FileHash -LiteralPath $source -Algorithm SHA256).Hash
+          $actual = (Get-FileHash -LiteralPath $bundled -Algorithm SHA256).Hash
+          if ($expected -ne $actual) {
+            throw "Compiled WolkUp logo does not match official source image"
+          }
+          Write-Host "Official WolkUp logo bundled and SHA256 verified"
+
       - name: Package portable and installer executables
         env:
           WOLKUP_REMOTE_ROLE: ${{ matrix.role }}
